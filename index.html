@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Mundial Fantasy Challenge — Edición Campeón ⚽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>⚽</text></svg>" />
+<style>
+:root {
+  --bg-deep:    #050a14;
+  --bg-mid:     #0d1526;
+  --bg-card:    rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --gold:       #f5c518;
+  --gold-dim:   #c49a0a;
+  --gold-glow:  rgba(245,197,24,0.25);
+  --green:      #00e676;
+  --red:        #ff1744;
+  --blue:       #448aff;
+  --purple:     #aa00ff;
+  --text-1:     #f0f4ff;
+  --text-2:     #8899bb;
+  --text-3:     #4a5878;
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  22px;
+  --shadow:     0 8px 32px rgba(0,0,0,0.45);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-deep);
+  color:var(--text-1);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(245,197,24,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,197,24,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+}
+.glass{
+  background:var(--bg-card);
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-md);
+}
+/* ---- LOADING ---- */
+#loading-screen{
+  position:fixed;inset:0;background:var(--bg-deep);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;gap:12px;transition:opacity .6s ease, visibility .6s ease;
+}
+#loading-screen.fade-out{opacity:0;visibility:hidden;}
+.loader-ball{font-size:3.5rem;animation:spin-bounce 1.2s ease-in-out infinite;}
+.loader-text{font-family:var(--font-display);font-size:2.4rem;letter-spacing:6px;color:var(--gold);}
+.loader-sub{font-size:.85rem;letter-spacing:8px;color:var(--text-2);}
+@keyframes spin-bounce{
+  0%{transform:rotate(0deg) scale(1);}
+  25%{transform:rotate(90deg) scale(1.1);}
+  50%{transform:rotate(180deg) scale(1);}
+  75%{transform:rotate(270deg) scale(1.1);}
+  100%{transform:rotate(360deg) scale(1);}
+}
+/* ---- NAV ---- */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;margin:0;border-radius:0;
+  border-left:none;border-right:none;border-top:none;
+}
+.nav-brand{font-family:var(--font-display);font-size:1.4rem;letter-spacing:2px;color:var(--text-1);}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:4px;margin-left:20px;flex:1;}
+.nav-link{
+  padding:7px 14px;border-radius:var(--radius-sm);color:var(--text-2);
+  cursor:pointer;font-size:.88rem;font-weight:600;transition:.15s;white-space:nowrap;
+}
+.nav-link:hover,.nav-link.active{background:rgba(245,197,24,0.12);color:var(--gold);}
+.nav-pts{
+  font-family:var(--font-mono);font-weight:700;color:var(--gold);
+  background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.25);
+  padding:6px 14px;border-radius:20px;font-size:.9rem;white-space:nowrap;
+}
+.nav-hamburger{display:none;background:none;border:none;color:var(--text-1);font-size:1.4rem;cursor:pointer;}
+.mobile-menu{
+  display:flex;flex-direction:column;gap:4px;padding:12px;margin:0 12px 12px;
+}
+.mobile-menu.hidden{display:none;}
+.mobile-link{
+  padding:10px 14px;border-radius:var(--radius-sm);color:var(--text-2);
+  cursor:pointer;font-weight:600;font-size:.92rem;transition:.15s;
+}
+.mobile-link:hover,.mobile-link.active{background:rgba(245,197,24,0.12);color:var(--gold);}
+@media (max-width:880px){
+  .nav-links{display:none;}
+  .nav-hamburger{display:block;}
+}
+/* ---- PAGE ---- */
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;}
+.page{display:none;padding-bottom:60px;}
+.page.active{display:block;animation:fade-in .3s ease;}
+@keyframes fade-in{from{opacity:0;}to{opacity:1;}}
+.page-header{padding:32px 24px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.page-header h1{font-family:var(--font-display);font-size:2rem;letter-spacing:2px;}
+.section{padding:20px 24px;}
+.section-title{
+  font-family:var(--font-display);font-size:1.3rem;letter-spacing:1px;margin-bottom:14px;color:var(--text-1);
+}
+/* ---- HERO ---- */
+.hero{position:relative;padding:60px 24px 40px;overflow:hidden;}
+.hero-bg{
+  position:absolute;top:-40px;right:-80px;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,197,24,0.07) 0%, transparent 70%);
+}
+.hero-content{position:relative;z-index:1;}
+.hero-eyebrow{font-size:.8rem;letter-spacing:6px;color:var(--gold);margin-bottom:12px;text-transform:uppercase;}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.6rem,9vw,5.5rem);line-height:.95;letter-spacing:2px;margin-bottom:20px;}
+.hero-title .gold{color:var(--gold);}
+.hero-desc{color:var(--text-2);font-size:1rem;max-width:420px;}
+.hero-stats{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;position:relative;z-index:1;}
+.hstat{padding:18px 24px;text-align:center;flex:1;min-width:120px;}
+.hstat-n{font-family:var(--font-display);font-size:2rem;color:var(--gold);}
+.hstat-l{font-size:.75rem;color:var(--text-2);margin-top:4px;letter-spacing:1px;text-transform:uppercase;}
+/* ---- MY TEAM CARD ---- */
+.my-team-card{
+  display:flex;align-items:center;gap:20px;padding:20px 24px;flex-wrap:wrap;
+}
+.mtc-badge{font-size:3rem;}
+.mtc-info{flex:1;min-width:140px;}
+.mtc-country{font-family:var(--font-display);font-size:1.5rem;}
+.mtc-group{font-size:.82rem;color:var(--text-2);margin-top:2px;}
+.mtc-pts,.mtc-rank{text-align:center;}
+.mtc-pts-n,.mtc-rank-n{font-family:var(--font-display);font-size:1.8rem;color:var(--gold);}
+.mtc-pts-l,.mtc-rank-l{font-size:.7rem;color:var(--text-2);letter-spacing:1px;}
+/* ---- EVENT CARDS ---- */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.event-card{
+  padding:18px;text-align:center;border:1px solid var(--glass-border);
+}
+.event-icon{font-size:2rem;margin-bottom:8px;}
+.event-name{font-weight:700;margin-bottom:4px;}
+.event-desc{font-size:.8rem;color:var(--text-2);}
+.event-multiplier{border-color:#aa00ff!important;box-shadow:0 0 20px rgba(170,0,255,0.3);animation:pulse-purple 2s infinite;}
+@keyframes pulse-purple{0%,100%{box-shadow:0 0 0 0 rgba(170,0,255,0.4);}50%{box-shadow:0 0 20px 8px rgba(170,0,255,0.1);}}
+.pulse-gold{animation:pulse-gold 2s infinite;}
+@keyframes pulse-gold{0%{box-shadow:0 0 0 0 rgba(245,197,24,0.4);}70%{box-shadow:0 0 0 12px rgba(245,197,24,0);}100%{box-shadow:0 0 0 0 rgba(245,197,24,0);}}
+/* ---- BUTTONS ---- */
+.btn-primary{
+  padding:12px 24px;background:var(--gold);color:#000;border:none;border-radius:var(--radius-sm);
+  font-weight:700;cursor:pointer;font-size:.92rem;transition:.15s;
+}
+.btn-primary:hover{background:#ffd740;transform:translateY(-1px);box-shadow:0 4px 20px var(--gold-glow);}
+.btn-primary.full{width:100%;}
+.btn-secondary{
+  padding:10px 20px;background:transparent;color:var(--gold);border:1px solid var(--gold);
+  border-radius:var(--radius-sm);font-weight:600;cursor:pointer;font-size:.88rem;transition:.15s;
+}
+.btn-secondary:hover{background:rgba(245,197,24,0.1);}
+.btn-ghost{
+  padding:10px 20px;background:transparent;color:var(--text-2);border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);font-weight:600;cursor:pointer;font-size:.88rem;transition:.15s;
+}
+.btn-ghost:hover{color:var(--text-1);border-color:var(--text-2);}
+/* ---- RANKING ---- */
+.top3-list{display:flex;flex-direction:column;gap:10px;}
+.top3-item{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--radius-md);
+  background:var(--bg-card);border:1px solid var(--glass-border);
+}
+.top3-item.rank-1{border-color:rgba(245,197,24,0.5);background:rgba(245,197,24,0.06);}
+.top3-pos{font-size:1.6rem;}
+.top3-flag{font-size:1.8rem;}
+.top3-info{flex:1;min-width:0;}
+.top3-name{font-weight:700;}
+.top3-country{font-size:.8rem;color:var(--text-2);}
+.top3-pts{font-family:var(--font-display);font-size:1.3rem;color:var(--gold);white-space:nowrap;}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.filter-btn{
+  padding:6px 14px;border-radius:20px;border:1px solid var(--glass-border);background:transparent;
+  color:var(--text-2);font-size:.82rem;cursor:pointer;font-weight:600;transition:.15s;
+}
+.filter-btn.active,.filter-btn:hover{background:rgba(245,197,24,0.12);color:var(--gold);border-color:rgba(245,197,24,0.3);}
+.rank-table-wrap{overflow-x:auto;border-radius:var(--radius-md);border:1px solid var(--glass-border);}
+.rank-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.rank-table th{
+  text-align:left;padding:10px 12px;color:var(--text-2);font-size:.72rem;letter-spacing:1px;
+  text-transform:uppercase;background:rgba(255,255,255,0.02);white-space:nowrap;
+}
+.rank-table td{padding:10px 12px;border-top:1px solid var(--glass-border);white-space:nowrap;}
+.rank-table tr.my-row{background:rgba(245,197,24,0.07);}
+.rank-pos{font-weight:700;}
+.rank-pos.top1{color:var(--gold);}
+.rank-pos.top2{color:#c0c0c0;}
+.rank-pos.top3{color:#cd7f32;}
+.rank-user{display:flex;align-items:center;gap:8px;}
+.rank-avatar{
+  width:30px;height:30px;border-radius:50%;background:rgba(245,197,24,0.15);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;
+}
+.rank-username{font-weight:600;}
+.rank-team{display:flex;align-items:center;gap:6px;}
+.rank-flag{font-size:1.1rem;}
+.rank-pts{color:var(--gold);font-weight:700;}
+.rank-bonus{color:var(--green);}
+.rank-steal{color:#ff6d00;}
+.rank-lost{color:var(--red);}
+.rank-delta.up{color:var(--green);}
+.rank-delta.down{color:var(--red);}
+.rank-delta.same{color:var(--text-3);}
+/* ---- MATCHES ---- */
+.phase-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.phase-tab{
+  padding:8px 16px;border-radius:20px;border:1px solid var(--glass-border);background:transparent;
+  color:var(--text-2);font-size:.82rem;cursor:pointer;font-weight:600;transition:.15s;
+}
+.phase-tab.active,.phase-tab:hover{background:rgba(245,197,24,0.12);color:var(--gold);border-color:rgba(245,197,24,0.3);}
+.group-section{margin-bottom:32px;}
+.group-header{
+  font-family:var(--font-display);font-size:1.1rem;color:var(--gold);letter-spacing:2px;
+  padding:8px 0 10px 4px;border-bottom:1px solid rgba(245,197,24,0.2);margin-bottom:12px;
+}
+.match-card{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  padding:14px 18px;border-radius:var(--radius-md);background:var(--bg-card);
+  border:1px solid var(--glass-border);margin-bottom:8px;
+}
+.match-card.live{border-color:rgba(255,23,68,0.4);}
+.match-team{display:flex;align-items:center;gap:10px;font-weight:600;}
+.match-team.away{justify-content:flex-end;}
+.match-flag{font-size:1.4rem;}
+.match-name{font-size:.9rem;}
+.match-center{text-align:center;}
+.match-score{font-family:var(--font-display);font-size:1.8rem;color:var(--gold);}
+.match-vs{font-family:var(--font-display);font-size:1.3rem;color:var(--text-3);}
+.match-time{font-size:.7rem;color:var(--text-2);margin-top:2px;}
+.match-live-badge{
+  background:var(--red);color:#fff;font-size:.65rem;font-weight:700;padding:2px 8px;
+  border-radius:10px;animation:pulse-red 1.5s infinite;
+}
+@keyframes pulse-red{0%,100%{opacity:1;}50%{opacity:.5;}}
+@media (max-width:600px){
+  .match-card{grid-template-columns:1fr auto 1fr;gap:8px;padding:12px 14px;}
+  .match-score{font-size:1.6rem;}
+}
+/* ---- STATS ---- */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media (max-width:700px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+/* ---- CALENDAR ---- */
+.events-calendar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;}
+.cal-cell{
+  padding:10px 6px;border-radius:12px;text-align:center;border:1px solid var(--glass-border);
+  position:relative;
+}
+.cal-date{font-size:.7rem;color:var(--text-2);font-weight:600;text-transform:capitalize;}
+/* ---- TOAST ---- */
+#toast-container{position:fixed;top:80px;right:20px;z-index:9500;display:flex;flex-direction:column;gap:8px;}
+.toast{
+  padding:12px 18px;border-radius:var(--radius-sm);background:var(--bg-mid);border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);font-size:.88rem;font-weight:600;max-width:320px;animation:slide-in-r .3s ease;
+}
+.toast.success{border-color:rgba(0,230,118,0.4);color:var(--green);}
+.toast.error{border-color:rgba(255,23,68,0.4);color:var(--red);}
+.toast.info{border-color:rgba(68,138,255,0.4);color:var(--blue);}
+@keyframes slide-in-r{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+/* ---- MODAL ---- */
+.modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;}
+.modal.hidden{display:none;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(5,10,20,0.7);backdrop-filter:blur(4px);}
+.modal-box{position:relative;z-index:1;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;}
+/* ---- GAMES HOME ---- */
+.minigame-card{
+  display:flex;align-items:center;gap:20px;padding:22px;flex-wrap:wrap;
+  border:1px solid rgba(245,197,24,0.25);background:rgba(245,197,24,0.04);
+}
+.mg-icon-big{font-size:3.2rem;flex-shrink:0;}
+.mg-info{flex:1;min-width:180px;}
+.mg-title{font-family:var(--font-display);font-size:1.1rem;color:var(--gold);letter-spacing:1px;margin-bottom:4px;}
+.mg-name{font-size:1.3rem;font-weight:700;}
+.mg-desc{font-size:.85rem;color:var(--text-2);margin-top:4px;}
+.mg-how-row{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;}
+.mg-how-item{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--text-2);}
+.mg-how-icon{font-size:1rem;}
+.game-switch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px;}
+.game-switch-btn{
+  padding:14px;border-radius:var(--radius-md);border:1px solid var(--glass-border);background:var(--bg-card);
+  color:var(--text-1);cursor:pointer;text-align:center;transition:.15s;font-weight:600;font-size:.85rem;
+}
+.game-switch-btn:hover,.game-switch-btn.active{border-color:var(--gold);background:rgba(245,197,24,0.08);color:var(--gold);}
+.game-switch-icon{font-size:1.8rem;display:block;margin-bottom:4px;}
+/* ---- AVATAR ---- */
+.kid-avatar{
+  width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#ff6d00);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;
+}
+/* ---- GUAYABITA ---- */
+.gy-dice{
+  font-size:3.2rem;width:80px;height:80px;display:flex;align-items:center;justify-content:center;
+  border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);
+}
+/* ---- responsive ---- */
+@media (max-width:600px){
+  .hero{padding:40px 16px 30px;}
+  .hero-stats{flex-direction:column;}
+  .page-header{padding:24px 16px 12px;}
+  .section{padding:16px;}
+  .my-team-card{flex-wrap:wrap;gap:14px;}
+}
+/* scrollbar */
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(245,197,24,0.25);border-radius:4px;}
+</style>
+</head>
+<body class="dark">
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loader-ball">⚽</div>
+  <div class="loader-text">MUNDIAL FANTASY</div>
+  <div class="loader-sub">EDICIÓN CAMPEÓN</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- GAME MODAL -->
+<div id="game-modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box glass" style="max-width:640px;width:95vw;padding:24px"></div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <nav class="navbar glass">
+    <div class="nav-brand">⚽ <span>MFC CAMPEÓN</span></div>
+    <div class="nav-links">
+      <a class="nav-link active" data-page="home">Inicio</a>
+      <a class="nav-link" data-page="games">Minijuegos</a>
+      <a class="nav-link" data-page="ranking">Ranking</a>
+      <a class="nav-link" data-page="matches">Partidos</a>
+      <a class="nav-link" data-page="stats">Stats</a>
+      <a class="nav-link" data-page="calendario">Eventos</a>
+      <a class="nav-link" data-page="guayabita">Guayabita</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="nav-pts" id="nav-pts">0 pts</div>
+      <button class="nav-hamburger" id="nav-hamburger">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu hidden glass">
+    <a class="mobile-link" data-page="home">🏠 Inicio</a>
+    <a class="mobile-link" data-page="games">🎮 Minijuegos</a>
+    <a class="mobile-link" data-page="ranking">🏆 Ranking</a>
+    <a class="mobile-link" data-page="matches">⚽ Partidos</a>
+    <a class="mobile-link" data-page="stats">📊 Stats</a>
+    <a class="mobile-link" data-page="calendario">📅 Eventos</a>
+    <a class="mobile-link" data-page="guayabita">🎲 Guayabita</a>
+  </div>
+
+  <main id="main-content">
+
+    <!-- HOME -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-eyebrow">Copa del Mundo 2026</div>
+          <h1 class="hero-title">MUNDIAL<br/><span class="gold">FANTASY</span><br/>CAMPEÓN ⚽</h1>
+          <p class="hero-desc">¡Hola, Campeón! 🏆 Juega, gana puntos y diviértete con todos los minijuegos.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat glass"><div class="hstat-n" id="hs-users">8</div><div class="hstat-l">Jugadores</div></div>
+          <div class="hstat glass"><div class="hstat-n" id="hs-matches">12</div><div class="hstat-l">Partidos jugados</div></div>
+          <div class="hstat glass"><div class="hstat-n" id="hs-pts">9540</div><div class="hstat-l">Puntos en juego</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="my-team-card glass">
+          <div class="mtc-badge">🇦🇷</div>
+          <div class="mtc-info">
+            <div class="mtc-country">Argentina</div>
+            <div class="mtc-group">Grupo J — CONMEBOL</div>
+          </div>
+          <div class="mtc-pts">
+            <div class="mtc-pts-n" id="mtc-pts">0</div>
+            <div class="mtc-pts-l">PUNTOS</div>
+          </div>
+          <div class="mtc-rank">
+            <div class="mtc-rank-n" id="mtc-rank">#1</div>
+            <div class="mtc-rank-l">POSICIÓN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">⚡ Eventos Activos</h2>
+        <div class="events-grid" id="events-grid"></div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">🎮 Minijuego Activo</h2>
+        <div class="minigame-card glass">
+          <div class="mg-icon-big" id="mg-icon">🏃</div>
+          <div class="mg-info">
+            <div class="mg-title">JUEGA Y GANA PUNTOS</div>
+            <div class="mg-name" id="mg-game-name">MFC Runner</div>
+            <div class="mg-desc" id="mg-game-desc">¡Salta obstáculos y consigue el mejor puntaje!</div>
+            <div class="mg-how-row" id="mg-how-row"></div>
+          </div>
+          <button class="btn-primary" onclick="App.navigate('games')">▶ Jugar ahora</button>
+        </div>
+        <div class="game-switch-grid" id="game-switch-grid"></div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">📋 Últimos Movimientos</h2>
+        <div id="moves-feed"></div>
+      </div>
+    </section>
+
+    <!-- GAMES PAGE -->
+    <section id="page-games" class="page">
+      <div class="page-header"><h1>🎮 Minijuegos</h1></div>
+      <div class="section">
+        <p style="color:var(--text-2);margin-bottom:16px">Elige un juego y dale duro 💪</p>
+        <div class="game-switch-grid" id="game-switch-grid-2"></div>
+      </div>
+      <div class="section">
+        <div class="glass" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);font-size:.85rem;color:var(--text-2);line-height:1.6">
+          <strong style="color:var(--text-1)">🏆 Ranking semanal</strong><br>
+          Los mejores puntajes de cada juego suman a tu posición en el ranking general.
+        </div>
+        <div id="game-leaderboard" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- RANKING -->
+    <section id="page-ranking" class="page">
+      <div class="page-header"><h1>🏆 Ranking</h1></div>
+      <div class="section">
+        <div class="top3-list" id="top3-list"></div>
+      </div>
+      <div class="section">
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="top10">Top 10</button>
+        </div>
+        <div class="rank-table-wrap">
+          <table class="rank-table">
+            <thead><tr>
+              <th>#</th><th>Jugador</th><th>Selección</th><th>Puntos</th><th>Bonus</th><th>Robados</th><th>Perdidos</th>
+            </tr></thead>
+            <tbody id="rank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCHES -->
+    <section id="page-matches" class="page">
+      <div class="page-header"><h1>⚽ Partidos</h1></div>
+      <div class="section">
+        <div class="phase-tabs" id="phase-tabs"></div>
+        <div id="matches-list"></div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="page-stats" class="page">
+      <div class="page-header"><h1>📊 Estadísticas</h1></div>
+      <div class="section">
+        <div id="stats-podium"></div>
+      </div>
+      <div class="section">
+        <div class="stats-grid" id="stats-leaders"></div>
+      </div>
+    </section>
+
+    <!-- CALENDARIO -->
+    <section id="page-calendario" class="page">
+      <div class="page-header"><h1>📅 Calendario de Eventos</h1></div>
+      <div class="section">
+        <div id="cal-today-banner"></div>
+      </div>
+      <div class="section">
+        <div class="events-calendar-grid" id="events-calendar-grid"></div>
+      </div>
+    </section>
+
+    <!-- GUAYABITA -->
+    <section id="page-guayabita" class="page">
+      <div class="page-header">
+        <h1>🎲 Guayabita</h1>
+        <p style="color:var(--text-2);font-size:.88rem;margin-top:4px">Juego de dados — apuesta tus puntos contra la mesa</p>
+      </div>
+      <div class="section">
+        <div id="guayabita-content"></div>
+      </div>
+      <div class="section">
+        <div class="glass" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);font-size:.82rem;color:var(--text-2);line-height:1.7;max-width:480px;margin:0 auto">
+          <strong style="color:var(--text-1)">📖 Cómo se juega</strong><br>
+          1. Pagas <strong>20 pts</strong> de entrada y lanzas el primer dado.<br>
+          2. Si sale <strong>1 o 6</strong>, pierdes el turno.<br>
+          3. Si sale <strong>2, 3, 4 o 5</strong>, eliges cuánto apostar.<br>
+          4. Lanzas el segundo dado: si es <strong>mayor</strong>, ganas la apuesta; si no, la pierdes.<br>
+          5. Tienes <strong>3 intentos</strong> ¡y siempre se reinician al refrescar la página!
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ============================================================
+// MFC EDICIÓN CAMPEÓN — versión independiente, sin login,
+// sin Firebase. Todo en memoria/localStorage local del navegador.
+// No afecta para nada la app original.
+// ============================================================
+
+const STORAGE_KEY = "mfc_campeon_state";
+
+// ---- AVATAR EMOJIS (en lugar de fotos de usuario) ----
+const KID_AVATAR = "🦸"; // avatar del jugador (Campeón)
+
+// ---- Estado del jugador ----
+let kidData = {
+  displayName: "Campeón",
+  teamId: "ARG",
+  points: 350,
+  bonuses: 50,
+  stolen: 30,
+  lost: 0,
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved) kidData = { ...kidData, ...saved };
+  } catch(e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(kidData)); } catch(e) {}
+}
+
+// ============================================================
+// TEAMS (subset)
+// ============================================================
+const TEAMS = [
+  { id:"ARG", name:"Argentina", flag:"🇦🇷", group:"J", continent:"CONMEBOL" },
+  { id:"BRA", name:"Brasil", flag:"🇧🇷", group:"C", continent:"CONMEBOL" },
+  { id:"FRA", name:"Francia", flag:"🇫🇷", group:"I", continent:"UEFA" },
+  { id:"ESP", name:"España", flag:"🇪🇸", group:"H", continent:"UEFA" },
+  { id:"GER", name:"Alemania", flag:"🇩🇪", group:"E", continent:"UEFA" },
+  { id:"POR", name:"Portugal", flag:"🇵🇹", group:"K", continent:"UEFA" },
+  { id:"ENG", name:"Inglaterra", flag:"🏴", group:"L", continent:"UEFA" },
+  { id:"NED", name:"Países Bajos", flag:"🇳🇱", group:"F", continent:"UEFA" },
+  { id:"COL", name:"Colombia", flag:"🇨🇴", group:"K", continent:"CONMEBOL" },
+  { id:"MEX", name:"México", flag:"🇲🇽", group:"A", continent:"CONCACAF" },
+];
+function getTeamById(id) { return TEAMS.find(t=>t.id===id) || { name:id, flag:"🏳️" }; }
+
+// ============================================================
+// EVENTOS ESPECIALES
+// ============================================================
+const SPECIAL_EVENTS = [
+  { id:"double_pts", name:"🎯 Doble Puntos", desc:"×2 en todos los puntos", multiplier:2, color:"gold" },
+  { id:"triple_pts", name:"🔥 Puntos x3", desc:"×3 en todos los puntos", multiplier:3, color:"purple" },
+  { id:"jackpot", name:"💰 Jackpot Mundial", desc:"+150 pts al líder de hoy", bonus:150, color:"gold" },
+  { id:"surprise", name:"🎁 Bonus Sorpresa", desc:"Puntos extra aleatorios", randomBonus:true, color:"green" },
+  { id:"shield", name:"🛡️ Escudo Anti-robo", desc:"Inmune a robos hoy", shield:true, color:"blue" },
+];
+const EVENT_COLORS = {
+  gold:   { border:"var(--gold)", bg:"rgba(245,197,24,0.08)", cls:"pulse-gold" },
+  purple: { border:"#aa00ff", bg:"rgba(170,0,255,0.08)", cls:"event-multiplier" },
+  red:    { border:"var(--red)", bg:"rgba(255,23,68,0.08)", cls:"" },
+  blue:   { border:"var(--blue)", bg:"rgba(68,138,255,0.08)", cls:"" },
+  green:  { border:"var(--green)", bg:"rgba(0,230,118,0.08)", cls:"" },
+};
+// Evento de hoy fijo: ×3 para que se vea espectacular
+const TODAY_EVENT = SPECIAL_EVENTS[1]; // triple_pts
+
+function renderEvents() {
+  const el = document.getElementById("events-grid");
+  if (!el) return;
+  const style = EVENT_COLORS[TODAY_EVENT.color] || EVENT_COLORS.gold;
+  el.innerHTML = `
+    <div class="event-card glass ${style.cls}" style="border-color:${style.border};background:${style.bg}">
+      <div class="event-icon">${TODAY_EVENT.name.split(" ")[0]}</div>
+      <div class="event-name">${TODAY_EVENT.name}</div>
+      <div class="event-desc">${TODAY_EVENT.desc}</div>
+      <div style="margin-top:8px;font-family:var(--font-display);font-size:1.5rem;color:${style.border}">×${TODAY_EVENT.multiplier}</div>
+    </div>
+  `;
+}
+
+// ============================================================
+// CALENDARIO DE EVENTOS (demo, 14 días)
+// ============================================================
+const EVENT_INFO = {
+  double_pts: { name:"Doble Puntos", icon:"🎯", color:"#f5c518", desc:"×2 en todos los puntos" },
+  triple_pts: { name:"Puntos ×3", icon:"🔥", color:"#aa00ff", desc:"×3 en todos los puntos" },
+  double_steal: { name:"Doble Robo", icon:"🗡️", color:"#ff1744", desc:"El robo se duplica" },
+  shield: { name:"Escudo Anti-robo", icon:"🛡️", color:"#448aff", desc:"Inmune a robos" },
+  jackpot: { name:"Jackpot Mundial", icon:"💰", color:"#f5c518", desc:"+150 pts al líder" },
+  surprise: { name:"Bonus Sorpresa", icon:"🎁", color:"#00e676", desc:"Puntos extra al azar" },
+};
+const CAL_SEQUENCE = ["triple_pts","shield","double_pts","surprise","jackpot","double_steal",null,"double_pts","surprise","jackpot","shield","double_steal","triple_pts","surprise"];
+
+function renderCalendar() {
+  const el = document.getElementById("events-calendar-grid");
+  if (!el) return;
+  const today = new Date();
+  el.innerHTML = CAL_SEQUENCE.map((evtId, i) => {
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    const dateLabel = d.toLocaleDateString("es-ES", { weekday:"short", day:"numeric", month:"short" });
+    const isToday = i === 0;
+    const evt = evtId ? EVENT_INFO[evtId] : null;
+    const todayBadge = isToday ? `<div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:.6rem;font-weight:800;padding:2px 6px;border-radius:10px;white-space:nowrap">HOY</div>` : "";
+    if (!evt) {
+      return `<div class="cal-cell" style="background:rgba(255,255,255,0.03);position:relative;opacity:.7">
+        ${todayBadge}
+        <div class="cal-date">${dateLabel}</div>
+        <div style="font-size:1.3rem;margin:6px 0">😴</div>
+        <div style="font-size:.72rem;color:var(--text-2)">Sin evento</div>
+      </div>`;
+    }
+    const borderStyle = isToday ? `border-color:${evt.color}` : `border-color:${evt.color}88`;
+    const bgStyle = isToday ? `background:${evt.color}18` : "background:rgba(255,255,255,0.03)";
+    return `<div class="cal-cell" style="${bgStyle};${borderStyle};position:relative">
+      ${todayBadge}
+      ${evtId === "triple_pts" ? `<div style="position:absolute;top:4px;right:4px;font-size:.6rem;background:#aa00ff;color:#fff;padding:2px 5px;border-radius:6px;font-weight:700">PREMIUM</div>` : ""}
+      <div class="cal-date" style="${isToday ? "color:"+evt.color : ""}">${dateLabel}</div>
+      <div style="font-size:2rem;margin:6px 0">${evt.icon}</div>
+      <div style="font-weight:700;font-size:.82rem;color:${evt.color}">${evt.name}</div>
+      <div style="font-size:.7rem;color:var(--text-2);margin-top:3px;line-height:1.3">${evt.desc}</div>
+    </div>`;
+  }).join("");
+
+  // Today banner
+  const banner = document.getElementById("cal-today-banner");
+  if (banner) {
+    const evt = EVENT_INFO[CAL_SEQUENCE[0]];
+    banner.innerHTML = `
+      <div class="glass" style="padding:24px;text-align:center;border-color:${evt.color}">
+        <div style="font-size:3rem;margin-bottom:8px">${evt.icon}</div>
+        <div style="font-family:var(--font-display);font-size:1.6rem;color:${evt.color};margin-bottom:4px">HOY: ${evt.name}</div>
+        <div style="font-size:.9rem;color:var(--text-2)">${evt.desc}</div>
+        <div style="margin-top:10px;font-size:.75rem;padding:4px 14px;background:${evt.color}22;border:1px solid ${evt.color}66;border-radius:20px;display:inline-block;color:${evt.color};font-weight:600">⚡ ACTIVO HOY</div>
+      </div>
+    `;
+  }
+}
+
+// ============================================================
+// RANKING DEMO (Campeón en el puesto #1 🏆)
+// ============================================================
+const RANKING_DATA = [
+  { uid:"kid", displayName:"Campeón", teamId:"ARG", points:0, bonuses:0, stolen:0, lost:0, isKid:true },
+  { uid:"u2", displayName:"Tío Pro", teamId:"BRA", points:1240, bonuses:180, stolen:90, lost:40 },
+  { uid:"u3", displayName:"Primo Goleador", teamId:"FRA", points:1180, bonuses:160, stolen:60, lost:20 },
+  { uid:"u4", displayName:"Mamá Crack", teamId:"ESP", points:980, bonuses:120, stolen:30, lost:10 },
+  { uid:"u5", displayName:"Abuelo Fútbol", teamId:"GER", points:870, bonuses:90, stolen:20, lost:50 },
+  { uid:"u6", displayName:"Tía Bonus", teamId:"POR", points:760, bonuses:200, stolen:10, lost:0 },
+  { uid:"u7", displayName:"Vecino Rayo", teamId:"COL", points:640, bonuses:60, stolen:5, lost:30 },
+  { uid:"u8", displayName:"Papá Capitán", teamId:"NED", points:590, bonuses:50, stolen:0, lost:60 },
+];
+
+function getInitials(name) {
+  if (!name) return "?";
+  return name.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
+}
+
+function buildRanking() {
+  const data = RANKING_DATA.map(u => u.isKid ? { ...u, points: kidData.points, bonuses: kidData.bonuses, stolen: kidData.stolen, lost: kidData.lost, teamId: kidData.teamId, displayName: kidData.displayName } : u);
+  return data.sort((a,b)=>(b.points||0)-(a.points||0));
+}
+
+function renderTop3() {
+  const data = buildRanking();
+  const el = document.getElementById("top3-list");
+  if (!el) return;
+  const medals = ["🥇","🥈","🥉"];
+  el.innerHTML = data.slice(0,3).map((u,i)=>{
+    const team = getTeamById(u.teamId);
+    return `
+      <div class="top3-item glass rank-${i+1}">
+        <div class="top3-pos">${medals[i]}</div>
+        <div class="top3-flag">${team.flag}</div>
+        <div class="top3-info">
+          <div class="top3-name">${u.displayName}${u.isKid ? " 👈" : ""}</div>
+          <div class="top3-country">${team.name}</div>
+        </div>
+        <div class="top3-pts">${(u.points||0).toLocaleString()} pts</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderRanking() {
+  const data = buildRanking();
+  const tbody = document.getElementById("rank-tbody");
+  if (!tbody) return;
+  tbody.innerHTML = data.map((u,idx)=>{
+    const team = getTeamById(u.teamId);
+    const pos = idx+1;
+    const posClass = pos===1?"top1":pos===2?"top2":pos===3?"top3":"";
+    return `
+      <tr class="${u.isKid?"my-row":""}">
+        <td><span class="rank-pos ${posClass}">${pos<=3?["🥇","🥈","🥉"][pos-1]:pos}</span></td>
+        <td><div class="rank-user"><div class="rank-avatar">${u.isKid?KID_AVATAR:getInitials(u.displayName)}</div><span class="rank-username">${u.displayName}${u.isKid?" <span style='color:var(--gold);font-size:.7rem'>TÚ</span>":""}</span></div></td>
+        <td><div class="rank-team"><span class="rank-flag">${team.flag}</span><span>${team.name}</span></div></td>
+        <td><span class="rank-pts">${(u.points||0).toLocaleString()}</span></td>
+        <td><span class="rank-bonus">+${(u.bonuses||0).toLocaleString()}</span></td>
+        <td><span class="rank-steal">${(u.stolen||0).toLocaleString()}</span></td>
+        <td><span class="rank-lost">${(u.lost||0).toLocaleString()}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function setupFilters() {
+  document.querySelectorAll(".filter-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      renderRanking(); // simple — filtros no cambian mucho en demo
+    });
+  });
+}
+
+// ============================================================
+// PARTIDOS DEMO
+// ============================================================
+const MATCHES = {
+  groups: [
+    { home:"ARG", away:"MEX", homeScore:2, awayScore:0, status:"finished", group:"J", venue:"Dallas", date:"2026-06-14T20:00" },
+    { home:"BRA", away:"ESP", homeScore:1, awayScore:1, status:"finished", group:"C", venue:"Houston", date:"2026-06-14T17:00" },
+    { home:"FRA", away:"GER", homeScore:null, awayScore:null, status:"live", group:"I", venue:"Nueva York", date:"2026-06-14T15:00" },
+    { home:"POR", away:"COL", homeScore:null, awayScore:null, status:"upcoming", group:"K", venue:"Miami", date:"2026-06-15T18:00" },
+    { home:"ENG", away:"NED", homeScore:null, awayScore:null, status:"upcoming", group:"L", venue:"Boston", date:"2026-06-16T14:00" },
+  ],
+};
+// Update live match scores randomly for fun
+MATCHES.groups[2].homeScore = 1;
+MATCHES.groups[2].awayScore = 0;
+
+function matchCardHTML(m) {
+  const home = getTeamById(m.home), away = getTeamById(m.away);
+  const isLive = m.status === "live";
+  const isDone = m.status === "finished";
+  const scoreHTML = (isDone||isLive) ? `<div class="match-score">${m.homeScore??0} – ${m.awayScore??0}</div>` : `<div class="match-vs">VS</div>`;
+  let badgeHTML;
+  if (isLive) badgeHTML = `<div style="margin-top:4px"><span class="match-live-badge">● EN VIVO</span></div>`;
+  else {
+    const d = new Date(m.date);
+    badgeHTML = `<div class="match-time">${d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</div>`;
+  }
+  const venueHTML = m.venue ? `<div style="font-size:.72rem;color:var(--text-2);margin-top:2px">📍 ${m.venue}</div>` : "";
+  return `
+    <div class="match-card ${isLive?"live":""}">
+      <div class="match-team home"><span class="match-name">${home.name}</span><span class="match-flag">${home.flag}</span></div>
+      <div class="match-center">${scoreHTML}${badgeHTML}${venueHTML}</div>
+      <div class="match-team away"><span class="match-flag">${away.flag}</span><span class="match-name">${away.name}</span></div>
+    </div>
+  `;
+}
+
+let currentPhase = "groups";
+function renderMatches() {
+  const el = document.getElementById("matches-list");
+  if (!el) return;
+  if (currentPhase !== "groups") {
+    el.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-2)">⏳ Esta fase aún no ha comenzado</div>`;
+    return;
+  }
+  const byGroup = {};
+  MATCHES.groups.forEach(m=>{
+    if (!byGroup[m.group]) byGroup[m.group] = [];
+    byGroup[m.group].push(m);
+  });
+  el.innerHTML = Object.entries(byGroup).sort(([a],[b])=>a.localeCompare(b)).map(([group, ms])=>`
+    <div class="group-section">
+      <div class="group-header">GRUPO ${group}</div>
+      ${ms.map(matchCardHTML).join("")}
+    </div>
+  `).join("");
+}
+
+function setupPhaseTabs() {
+  const PHASES = [
+    { key:"groups", label:"Grupos" },
+    { key:"r16", label:"Dieciseisavos" },
+    { key:"qf", label:"Octavos" },
+    { key:"sf", label:"Cuartos" },
+    { key:"semi", label:"Semifinales" },
+    { key:"final", label:"Final" },
+  ];
+  const el = document.getElementById("phase-tabs");
+  el.innerHTML = PHASES.map((p,i)=>`<button class="phase-tab ${i===0?"active":""}" data-phase="${p.key}">${p.label}</button>`).join("");
+  el.querySelectorAll(".phase-tab").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      el.querySelectorAll(".phase-tab").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      currentPhase = btn.dataset.phase;
+      renderMatches();
+    });
+  });
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function renderStatsPodium() {
+  const data = buildRanking();
+  const el = document.getElementById("stats-podium");
+  if (!el) return;
+  const top3 = data.slice(0,3);
+  const medals = ["🥇","🥈","🥉"];
+  const colors = ["var(--gold)","#c0c0c0","#cd7f32"];
+  const order = [top3[1], top3[0], top3[2]].filter(Boolean);
+  const heights = [top3[1]?"76px":"0","100px",top3[2]?"56px":"0"];
+  const orderIdx = [1,0,2];
+  el.innerHTML = `
+    <div style="display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:16px 0 0">
+      ${order.map((u,i)=>{
+        const origIdx = orderIdx[i];
+        const team = getTeamById(u.teamId);
+        return `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:120px">
+            <div style="font-size:1.8rem">${medals[origIdx]}</div>
+            <div style="font-size:1.3rem">${team.flag}</div>
+            <div style="font-weight:700;font-size:.85rem;text-align:center;color:${colors[origIdx]}">${u.displayName}</div>
+            <div style="font-size:.75rem;color:var(--text-2)">${team.name}</div>
+            <div style="width:100%;background:rgba(255,255,255,0.06);border-radius:8px 8px 0 0;height:${heights[i]};border-top:3px solid ${colors[origIdx]};display:flex;align-items:center;justify-content:center;font-weight:700;color:${colors[origIdx]};font-size:.9rem">${(u.points||0).toLocaleString()}</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderStatsLeaders() {
+  const data = buildRanking();
+  const el = document.getElementById("stats-leaders");
+  if (!el) return;
+  const topPts = data[0];
+  const topBonus = [...data].sort((a,b)=>(b.bonuses||0)-(a.bonuses||0))[0];
+  const topStolen = [...data].sort((a,b)=>(b.stolen||0)-(a.stolen||0))[0];
+  const myData = data.find(u=>u.isKid);
+  const myRank = data.findIndex(u=>u.isKid)+1;
+
+  const card = (icon, label, user, val, unit="pts") => {
+    const team = getTeamById(user.teamId);
+    const isMe = user.isKid;
+    return `
+      <div class="glass" style="padding:16px;border-radius:12px;${isMe?"border:1px solid var(--gold)":""}">
+        <div style="font-size:1.6rem;margin-bottom:4px">${icon}</div>
+        <div style="font-size:.7rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">${label}</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:1.3rem">${team.flag}</span>
+          <div>
+            <div style="font-weight:700;font-size:.95rem;color:${isMe?"var(--gold)":"inherit"}">${user.displayName}${isMe?" 👈":""}</div>
+            <div style="font-size:.85rem;color:var(--gold);font-weight:600">${val.toLocaleString()} ${unit}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  const team = getTeamById(myData.teamId);
+  const myCard = `
+    <div class="glass" style="padding:16px;border-radius:12px;border:1px solid var(--gold);grid-column:1/-1">
+      <div style="font-size:1.6rem;margin-bottom:4px">🙋</div>
+      <div style="font-size:.7rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Tu posición</div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:1.5rem">${team.flag}</span>
+        <div style="flex:1">
+          <div style="font-weight:700;color:var(--gold)">${myData.displayName} — #${myRank}</div>
+          <div style="font-size:.8rem;color:var(--text-2)">${team.name}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:1.1rem;font-weight:700;color:var(--gold)">${(myData.points||0).toLocaleString()} pts</div>
+          <div style="font-size:.75rem;color:var(--text-2)">+${(myData.bonuses||0).toLocaleString()} bonus · 🗡️${(myData.stolen||0).toLocaleString()}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  el.innerHTML = `
+    ${card("🥇","Líder general", topPts, topPts.points)}
+    ${card("🎁","Más bonificaciones", topBonus, topBonus.bonuses)}
+    ${card("🗡️","Más puntos robados", topStolen, topStolen.stolen)}
+    ${myCard}
+  `;
+}
+
+// ============================================================
+// MOVIMIENTOS RECIENTES (feed)
+// ============================================================
+const BASE_MOVES = [
+  { icon:"⚽", text:"<strong>Tío Pro</strong> ganó +50 pts — Brasil venció", pts:50, sign:"positive", time:"hace 12m" },
+  { icon:"🗡️", text:"<strong>Primo Goleador</strong> le robó puntos a Papá Capitán", pts:60, sign:"positive", time:"hace 30m" },
+  { icon:"🎁", text:"<strong>Tía Bonus</strong> recibió un Bonus Sorpresa", pts:80, sign:"positive", time:"hace 1h" },
+  { icon:"💔", text:"<strong>Abuelo Fútbol</strong> perdió puntos por derrota", pts:-20, sign:"negative", time:"hace 2h" },
+];
+function renderMovesFeed() {
+  const el = document.getElementById("moves-feed");
+  if (!el) return;
+  let moves = [...BASE_MOVES];
+  if (kidData._lastMove) moves = [kidData._lastMove, ...moves];
+  el.innerHTML = moves.map(m=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--glass-border)">
+      <div style="font-size:1.4rem">${m.icon}</div>
+      <div style="flex:1;font-size:.85rem">${m.text}</div>
+      <div style="font-weight:700;color:${m.pts>0?"var(--green)":"var(--red)"}">${m.pts>0?"+":""}${m.pts}</div>
+      <div style="font-size:.72rem;color:var(--text-2);white-space:nowrap">${m.time}</div>
+    </div>
+  `).join("");
+}
+
+// ============================================================
+// PUNTOS / TOAST
+// ============================================================
+function addPoints(amount, reason, icon="⭐") {
+  kidData.points = Math.max(0, (kidData.points||0) + amount);
+  if (amount > 0) kidData.bonuses = (kidData.bonuses||0) + amount;
+  else kidData.lost = (kidData.lost||0) + Math.abs(amount);
+  kidData._lastMove = { icon, text:`<strong>Campeón</strong> ${reason}`, pts:amount, sign: amount>0?"positive":"negative", time:"ahora" };
+  saveState();
+  updateHeader();
+  renderMovesFeed();
+}
+function updateHeader() {
+  document.getElementById("nav-pts").textContent = `${(kidData.points||0).toLocaleString()} pts`;
+  document.getElementById("mtc-pts").textContent = (kidData.points||0).toLocaleString();
+  const rank = buildRanking().findIndex(u=>u.isKid)+1;
+  document.getElementById("mtc-rank").textContent = `#${rank}`;
+}
+function showToast(msg, type="info") {
+  const el = document.getElementById("toast-container");
+  const t = document.createElement("div");
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  el.appendChild(t);
+  setTimeout(()=>t.remove(), 3500);
+}
+
+// ============================================================
+// NAVEGACIÓN
+// ============================================================
+const App = (()=>{
+  function navigate(page) {
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.querySelectorAll(".nav-link,.mobile-link").forEach(l=>l.classList.remove("active"));
+    const pageEl = document.getElementById(`page-${page}`);
+    if (pageEl) pageEl.classList.add("active");
+    document.querySelectorAll(`[data-page="${page}"]`).forEach(l=>l.classList.add("active"));
+    document.getElementById("mobile-menu").classList.add("hidden");
+    if (page === "ranking") { renderTop3(); renderRanking(); }
+    if (page === "matches") renderMatches();
+    if (page === "stats") { renderStatsPodium(); renderStatsLeaders(); }
+    if (page === "calendario") renderCalendar();
+    if (page === "guayabita") Guayabita.render();
+    if (page === "home") renderMovesFeed();
+  }
+  function setupNav() {
+    document.querySelectorAll(".nav-link,.mobile-link,[data-page]").forEach(el=>{
+      el.addEventListener("click", ()=>navigate(el.dataset.page));
+    });
+    document.getElementById("nav-hamburger").addEventListener("click", ()=>{
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+  }
+  return { init(){ setupNav(); }, navigate };
+})();
+window.App = App;
+
+// ============================================================
+// MINI-JUEGOS — versión kid-friendly (avatar emoji)
+// ============================================================
+const GAME_META = {
+  runner:    { icon:"🏃", name:"MFC Runner", desc:"¡Salta obstáculos con tu personaje!", how:["⬆️ Espacio / Tap para saltar","🏆 Mejor score gana","🦸 ¡Tú eres el héroe!"] },
+  penalty:   { icon:"⚽", name:"Penaltis", desc:"¡Tira penaltis sin parar!", how:["🥅 Elige la esquina","🔥 Construye rachas","❤️ 3 fallos = fin"] },
+  freekick:  { icon:"🎯", name:"Tiro Libre", desc:"¡Para las barras en verde y mete gol!", how:["👆 2 toques","💪 Cada gol acelera","❤️ 3 fallos = fin"] },
+  memory:    { icon:"🃏", name:"Memory Fútbol", desc:"¡Encuentra las parejas de banderas!", how:["🏳️ Banderas de países","⏱ Cada ronda más rápida","🧠 Memoria al máximo"] },
+  emojipong: { icon:"🏓", name:"Foto Pong", desc:"¡No dejes caer la pelota!", how:["🏓 Mueve la raqueta","⬆ Cada rebote = nivel","🚀 Cada vez más rápido"] },
+};
+
+let currentGameType = "runner";
+
+function updateHomeSection() {
+  const meta = GAME_META[currentGameType];
+  document.getElementById("mg-icon").textContent = meta.icon;
+  document.getElementById("mg-game-name").textContent = meta.name;
+  document.getElementById("mg-game-desc").textContent = meta.desc;
+  document.getElementById("mg-how-row").innerHTML = meta.how.map(h=>{
+    const [icon, ...rest] = h.split(" ");
+    return `<div class="mg-how-item"><span class="mg-how-icon">${icon}</span><span>${rest.join(" ")}</span></div>`;
+  }).join("");
+}
+
+function renderGameSwitchers() {
+  const html = Object.entries(GAME_META).map(([key, meta])=>`
+    <button class="game-switch-btn ${key===currentGameType?"active":""}" data-game="${key}">
+      <span class="game-switch-icon">${meta.icon}</span>${meta.name}
+    </button>
+  `).join("");
+  ["game-switch-grid","game-switch-grid-2"].forEach(id=>{
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = html;
+    el.querySelectorAll(".game-switch-btn").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        currentGameType = btn.dataset.game;
+        updateHomeSection();
+        renderGameSwitchers();
+        Games.openGame();
+      });
+    });
+  });
+}
+
+const GAME_WEEK_KEY = "mfc_campeon_scores";
+function getScores() {
+  try { return JSON.parse(localStorage.getItem(GAME_WEEK_KEY) || "{}"); } catch(e) { return {}; }
+}
+function saveScore(gameType, score) {
+  const scores = getScores();
+  if (!scores[gameType] || score > scores[gameType]) {
+    scores[gameType] = score;
+    localStorage.setItem(GAME_WEEK_KEY, JSON.stringify(scores));
+  }
+  return scores[gameType] || score;
+}
+function renderGameLeaderboard() {
+  const el = document.getElementById("game-leaderboard");
+  if (!el) return;
+  const scores = getScores();
+  const meta = GAME_META[currentGameType];
+  const myScore = scores[currentGameType] || 0;
+  el.innerHTML = `
+    <div class="glass" style="padding:14px;border-radius:10px">
+      <div style="font-size:.75rem;color:var(--text-2);margin-bottom:8px;text-align:center">🏆 TU MEJOR PUNTAJE — ${meta.name}</div>
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 0">
+        <span style="font-size:1.1rem">🥇</span>
+        <span style="flex:1;font-weight:700;color:var(--gold)">Campeón 👈</span>
+        <span style="font-weight:700;color:var(--gold)">${myScore.toLocaleString()}</span>
+      </div>
+    </div>
+  `;
+}
+
+const Games = (()=>{
+
+  function openGame() {
+    const modal = document.getElementById("game-modal");
+    modal.classList.remove("hidden");
+    GAME_REGISTRY[currentGameType].initUI();
+  }
+  function closeGame() {
+    document.getElementById("game-modal").classList.add("hidden");
+    // stop any running animation
+    if (window._gameStop) window._gameStop();
+  }
+  function startCurrentGame() {
+    document.getElementById("game-overlay")?.style && (document.getElementById("game-overlay").style.display = "none");
+    GAME_REGISTRY[currentGameType].start();
+  }
+  function retryCurrentGame() {
+    const overlay = document.getElementById("game-overlay");
+    if (overlay) overlay.style.display = "none";
+    if (window._retryGame) window._retryGame();
+  }
+
+  async function showEndOverlay(score, gameType, retryFn) {
+    const best = saveScore(gameType, score);
+    addPoints(Math.round(score/10) + 5, `jugó ${GAME_META[gameType].name} y ganó +${Math.round(score/10)+5} pts`, GAME_META[gameType].icon);
+    const overlay = document.getElementById("game-overlay");
+    overlay.style.display = "flex";
+    overlay.style.zIndex = "10";
+    overlay.innerHTML = `
+      <div style="font-size:2.5rem;margin-bottom:6px">🏆</div>
+      <div style="font-weight:700;font-size:1.4rem;margin-bottom:4px">Puntuación: ${score}</div>
+      <div style="color:rgba(255,255,255,0.5);font-size:.9rem;margin-bottom:8px">Mejor: ${best}</div>
+      <div style="color:var(--green);font-size:.9rem;margin-bottom:16px">¡+${Math.round(score/10)+5} pts ganados! 🎉</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="Games.retryCurrentGame()">🔄 Reintentar</button>
+        <button class="btn-ghost" onclick="Games.closeGame()">✕ Cerrar</button>
+      </div>
+    `;
+    window._retryGame = retryFn;
+    renderGameLeaderboard();
+  }
+
+  // ═══════════════════ GAME 1 — RUNNER ═══════════════════
+  const Runner = (()=>{
+    let running=false, animFrame=null, score=0, gameSpeed=4, frameCount=0;
+    let canvas, ctx, player, obstacles;
+
+    function getW() {
+      const modal = document.getElementById("game-modal");
+      return Math.min(600, (modal.querySelector(".modal-box")||modal).clientWidth - 24);
+    }
+    function reset() {
+      score=0; gameSpeed=4; frameCount=0;
+      if (canvas) {
+        canvas.width = getW(); canvas.height = 200;
+        canvas.style.width = "100%"; canvas.style.maxWidth = canvas.width+"px";
+      }
+      player = { x:70, y:152, w:36, h:36, vy:0, onGround:true };
+      obstacles = [];
+      document.getElementById("game-score-display").textContent = "0";
+    }
+    function jump() { if (player.onGround) { player.vy=-12; player.onGround=false; } }
+    function spawn() {
+      const h=20+Math.random()*30, w=16+Math.random()*16;
+      obstacles.push({ x:canvas.width+10, y:canvas.height-h-5, w, h });
+    }
+    function collide(a,b) {
+      const p=4;
+      return a.x+p<b.x+b.w-p && a.x+a.w-p>b.x+p && a.y+p<b.y+b.h-p && a.y+a.h-p>b.y+p;
+    }
+    function drawAvatar(x,y,r) {
+      ctx.save();
+      ctx.font = `${r*1.6}px serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("🦸", x, y+2);
+      ctx.restore();
+    }
+    function loop() {
+      if (!running) return;
+      frameCount++;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle="#0a0a1a"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle="rgba(245,197,24,0.3)"; ctx.fillRect(0,canvas.height-5,canvas.width,5);
+      gameSpeed = 4 + Math.floor(score/300)*0.5;
+      if (frameCount % Math.max(55-Math.floor(score/200)*3, 30) === 0) spawn();
+      player.vy += 0.7; player.y += player.vy;
+      const GY = canvas.height-48;
+      if (player.y >= GY) { player.y=GY; player.vy=0; player.onGround=true; }
+      drawAvatar(player.x+18, player.y+18, 18);
+      for (let i=obstacles.length-1; i>=0; i--) {
+        const obs=obstacles[i]; obs.x -= gameSpeed;
+        ctx.shadowColor="#ff1744"; ctx.shadowBlur=8;
+        ctx.fillStyle="#ff1744";
+        ctx.fillRect(obs.x,obs.y,obs.w,obs.h);
+        ctx.shadowBlur=0;
+        if (obs.x+obs.w<0) obstacles.splice(i,1);
+        if (collide(player,obs)) { end(); return; }
+      }
+      score++;
+      document.getElementById("game-score-display").textContent = score;
+      ctx.fillStyle="rgba(255,255,255,0.3)"; ctx.font="bold 14px Inter"; ctx.textAlign="right";
+      ctx.fillText(score, canvas.width-10, 20);
+      animFrame = requestAnimationFrame(loop);
+    }
+    async function end() {
+      running=false; cancelAnimationFrame(animFrame);
+      await showEndOverlay(score, "runner", start);
+    }
+    function start() {
+      canvas = document.getElementById("game-canvas"); ctx = canvas.getContext("2d");
+      reset(); running=true;
+      document.getElementById("game-overlay").style.display = "none";
+      loop();
+    }
+    function initUI() {
+      const modal = document.getElementById("game-modal");
+      modal.querySelector(".modal-box").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.2rem">🏃 MFC Runner</h3>
+            <div style="font-size:.75rem;color:var(--text-2)">Salta los obstáculos — Espacio / Tap</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:.8rem;color:var(--text-2)">Score</div>
+            <div id="game-score-display" style="font-size:1.4rem;font-weight:700;color:var(--gold)">0</div>
+          </div>
+        </div>
+        <div style="position:relative">
+          <canvas id="game-canvas" style="border-radius:10px;width:100%;display:block"></canvas>
+          <div id="game-overlay" style="display:flex;position:absolute;inset:0;background:rgba(0,0,0,0.8);border-radius:10px;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:8px">🏃</div>
+            <div style="font-weight:600;margin-bottom:16px">Presiona ESPACIO o toca la pantalla para saltar</div>
+            <button class="btn-primary" onclick="Games.startCurrentGame()">🚀 Iniciar</button>
+          </div>
+        </div>
+        <div id="game-leaderboard" style="margin-top:14px"></div>
+        <button class="btn-ghost" style="width:100%;margin-top:10px" onclick="Games.closeGame()">✕ Cerrar</button>
+      `;
+      canvas = document.getElementById("game-canvas");
+      ctx = canvas.getContext("2d");
+      canvas.width = getW(); canvas.height = 200;
+      canvas.style.width = "100%";
+      const kh = (e)=>{ if (e.code==="Space"||e.code==="ArrowUp") { e.preventDefault(); jump(); } };
+      document.addEventListener("keydown", kh);
+      canvas.addEventListener("click", jump);
+      canvas.addEventListener("touchstart",(e)=>{e.preventDefault();jump();});
+      window._gameStop = ()=>{ running=false; cancelAnimationFrame(animFrame); document.removeEventListener("keydown",kh); };
+      renderGameLeaderboard();
+    }
+    return { initUI, start, reset };
+  })();
+
+  // ═══════════════════ GAME 2 — PENALTIS ═══════════════════
+  const Penalty = (()=>{
+    let canvas, ctx, animFrame=null;
+    let phase="idle", score=0, streak=0, totalShots=0, totalMisses=0;
+    const MAX_MISSES = 3;
+    const ZONES = [{x:0.18,label:"⬅️ Izq"},{x:0.5,label:"⬆️ Centro"},{x:0.82,label:"➡️ Der"}];
+    let keeperX, keeperTarget;
+    let ballX, ballY, ballR, ballTargetX, ballTargetY, ballAnimT=0, resultTimer=0;
+
+    function W(){ return canvas.width; } function H(){ return canvas.height; }
+
+    function reset() {
+      phase="aiming"; score=0; streak=0; totalShots=0; totalMisses=0;
+      document.getElementById("game-score-display").textContent="0";
+      keeperX = W()/2; keeperTarget = W()/2;
+      ballX = W()/2; ballY = H()*0.82; ballR = 16;
+      document.getElementById("game-overlay").style.display="none";
+      loop();
+    }
+    function drawField() {
+      ctx.fillStyle="#0d3b1a"; ctx.fillRect(0,0,W(),H());
+      const gw=W()*0.6, gh=H()*0.35;
+      const gx=(W()-gw)/2, gy=H()*0.08;
+      ctx.strokeStyle="rgba(255,255,255,0.7)"; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(gx,gy+gh); ctx.lineTo(gx,gy); ctx.lineTo(gx+gw,gy); ctx.lineTo(gx+gw,gy+gh); ctx.stroke();
+      if (phase==="aiming") {
+        ZONES.forEach(z=>{
+          ctx.fillStyle="rgba(245,197,24,0.15)";
+          ctx.beginPath(); ctx.roundRect(W()*z.x-46,H()-38,92,30,8); ctx.fill();
+          ctx.fillStyle="#f5c518"; ctx.font="bold 13px Inter"; ctx.textAlign="center";
+          ctx.fillText(z.label, W()*z.x, H()-17);
+        });
+      }
+    }
+    function drawKeeper() {
+      const ky = H()*0.22;
+      ctx.fillStyle="#ff6d00"; ctx.beginPath(); ctx.arc(keeperX, ky+16, 28, 0, Math.PI*2); ctx.fill();
+      ctx.font="28px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("🧤", keeperX, ky);
+    }
+    function drawBall() {
+      ctx.font=`${ballR*2}px serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("🦸", ballX, ballY);
+    }
+    function drawHUD() {
+      ctx.fillStyle="rgba(0,0,0,0.55)"; ctx.beginPath(); ctx.roundRect(8,8,155,36,8); ctx.fill();
+      ctx.fillStyle="#f5c518"; ctx.font="bold 13px Inter"; ctx.textAlign="left";
+      ctx.fillText(`⚽ ${score} pts · ${totalShots} tiros`, 16, 30);
+      const heartsX = W()-14;
+      for (let i=0;i<MAX_MISSES;i++) {
+        ctx.font="16px serif"; ctx.textAlign="right";
+        ctx.globalAlpha = i < (MAX_MISSES-totalMisses) ? 1 : 0.2;
+        ctx.fillText("❤️", heartsX-i*22, 28);
+      }
+      ctx.globalAlpha=1;
+      if (streak>1) {
+        ctx.fillStyle="#00e676"; ctx.font="bold 12px Inter"; ctx.textAlign="center";
+        ctx.fillText(`🔥 Racha ×${Math.min(streak,5)}`, W()/2, H()-48);
+      }
+    }
+    function loop() {
+      if (phase==="done") return;
+      drawField(); drawKeeper();
+      if (phase==="result") {
+        ballAnimT += 0.08;
+        ballX = ballX + (ballTargetX-ballX)*0.18;
+        ballY = ballY + (ballTargetY-ballY)*0.18;
+        resultTimer--;
+        if (resultTimer<=0) { phase="aiming"; ballX=W()/2; ballY=H()*0.82; }
+      }
+      drawBall(); drawHUD();
+      animFrame = requestAnimationFrame(loop);
+    }
+    async function shoot(zoneKey) {
+      if (phase!=="aiming") return;
+      phase="result";
+      totalShots++;
+      const zone = ZONES.find(z=>z.label.includes(zoneKey) || z===ZONES.find(zz=>zz.x===zoneKey)) || ZONES[1];
+      const targetZone = ZONES.find((z,i)=>["izq","centro","der"][i]===zoneKey) || zoneKey;
+      const tz = typeof zoneKey === "object" ? zoneKey : ZONES[zoneKey];
+      keeperTarget = W()*tz.x;
+      const goal = Math.abs(keeperTarget - keeperX) > 40 || Math.random() < 0.45;
+      ballTargetX = W()*tz.x; ballTargetY = H()*0.15;
+      resultTimer = 30;
+      keeperX = keeperTarget;
+      if (goal) {
+        streak++; score += 10 * Math.min(streak,5);
+        document.getElementById("game-score-display").textContent = score;
+      } else {
+        streak=0; totalMisses++;
+        if (totalMisses >= MAX_MISSES) { setTimeout(()=>endGame(), 600); return; }
+      }
+      setTimeout(()=>{ keeperX = W()/2 + (Math.random()-0.5)*60; }, 600);
+    }
+    async function endGame() {
+      phase="done"; cancelAnimationFrame(animFrame);
+      document.getElementById("game-score-display").textContent = score;
+      await showEndOverlay(score, "penalty", reset);
+    }
+    function handleClick(e) {
+      if (phase!=="aiming") return;
+      const rect = canvas.getBoundingClientRect();
+      const cx = (e.clientX ?? e.touches?.[0]?.clientX) - rect.left;
+      const cy = (e.clientY ?? e.touches?.[0]?.clientY) - rect.top;
+      const scaleX = canvas.width/rect.width, scaleY = canvas.height/rect.height;
+      const x = cx*scaleX, y = cy*scaleY;
+      if (y > canvas.height-50) {
+        ZONES.forEach(z=>{ if (Math.abs(x - W()*z.x) < 60) shoot(z); });
+      }
+    }
+    function initUI() {
+      const modal = document.getElementById("game-modal");
+      modal.querySelector(".modal-box").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.2rem">⚽ Penaltis</h3>
+            <div style="font-size:.75rem;color:var(--text-2)">¡Infinito! 3 fallos = fin · Rachas = ×puntos</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:.8rem;color:var(--text-2)">Score</div>
+            <div id="game-score-display" style="font-size:1.4rem;font-weight:700;color:var(--gold)">0</div>
+          </div>
+        </div>
+        <div style="position:relative">
+          <canvas id="game-canvas" style="border-radius:10px;cursor:pointer;width:100%;display:block"></canvas>
+          <div id="game-overlay" style="display:flex;position:absolute;inset:0;background:rgba(0,0,0,0.8);border-radius:10px;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="font-size:3rem;margin-bottom:8px">⚽</div>
+            <div style="font-weight:700;font-size:1.1rem;margin-bottom:6px">¡Penaltis Infinitos!</div>
+            <div style="color:rgba(255,255,255,0.5);font-size:.85rem;margin-bottom:4px">Toca la zona donde quieres tirar</div>
+            <div style="color:#ff1744;font-size:.8rem;margin-bottom:14px">❤️❤️❤️ Falla 3 veces = fin</div>
+            <button class="btn-primary" onclick="Games.startCurrentGame()">▶ Jugar</button>
+          </div>
+        </div>
+        <div id="game-leaderboard" style="margin-top:14px"></div>
+        <button class="btn-ghost" style="width:100%;margin-top:10px" onclick="Games.closeGame()">✕ Cerrar</button>
+      `;
+      canvas = document.getElementById("game-canvas");
+      ctx = canvas.getContext("2d");
+      const w = Math.min(500, document.getElementById("game-modal").querySelector(".modal-box").clientWidth - 24);
+      canvas.width=w; canvas.height=Math.round(w*0.56);
+      canvas.style.width = "100%";
+      canvas.addEventListener("click", handleClick);
+      canvas.addEventListener("touchstart",(e)=>{e.preventDefault();handleClick(e);});
+      window._gameStop = ()=>{ phase="done"; cancelAnimationFrame(animFrame); };
+      renderGameLeaderboard();
+    }
+    return { initUI, start: reset };
+  })();
+
+  // ═══════════════════ GAME 3 — TIRO LIBRE ═══════════════════
+  const FreeKick = (()=>{
+    let canvas, ctx, animFrame=null;
+    let phase="idle", powerVal=0, powerDir=1, dirVal=0, dirDir=1;
+    let goals=0, misses=0, totalShots=0, score=0;
+    const MAX_MISSES=3;
+    let frozenPower=0, resultTimer=0, scored=false;
+    const GREEN_LO=0.40, GREEN_HI=0.70;
+
+    function W(){ return canvas.width; } function H(){ return canvas.height; }
+    function reset() {
+      phase="power"; powerVal=0; powerDir=1; dirVal=0; dirDir=1;
+      goals=0; misses=0; totalShots=0; score=0; resultTimer=0;
+      document.getElementById("game-score-display").textContent="0";
+      document.getElementById("game-overlay").style.display="none";
+      loop();
+    }
+    function speedFactor() { return 1 + goals*0.12; }
+    function loop() {
+      if (phase==="done") return;
+      ctx.fillStyle="#0d3b1a"; ctx.fillRect(0,0,W(),H());
+      // goal
+      const gw=W()*0.7, gh=H()*0.3, gx=(W()-gw)/2, gy=H()*0.06;
+      ctx.strokeStyle="rgba(255,255,255,0.8)"; ctx.lineWidth=3;
+      ctx.strokeRect(gx,gy,gw,gh);
+
+      if (phase==="power" || phase==="direction") {
+        powerVal += 0.025*powerDir*speedFactor();
+        if (powerVal>1){powerVal=1;powerDir=-1;} if (powerVal<0){powerVal=0;powerDir=1;}
+        if (phase==="direction") {
+          dirVal += 0.02*dirDir*speedFactor();
+          if (dirVal>1){dirVal=1;dirDir=-1;} if (dirVal<0){dirVal=0;dirDir=1;}
+        }
+      }
+      // power bar
+      const barW=W()*0.6, barX=(W()-barW)/2, barY=H()-30;
+      ctx.fillStyle="rgba(255,255,255,0.1)"; ctx.beginPath(); ctx.roundRect(barX,barY,barW,16,8); ctx.fill();
+      const gGrad = ctx.createLinearGradient(barX,0,barX+barW,0);
+      gGrad.addColorStop(GREEN_LO,"rgba(0,230,118,0.0)"); gGrad.addColorStop(GREEN_LO+0.001,"rgba(0,230,118,0.5)");
+      gGrad.addColorStop(GREEN_HI,"rgba(0,230,118,0.5)"); gGrad.addColorStop(GREEN_HI+0.001,"rgba(0,230,118,0.0)");
+      ctx.fillStyle=gGrad; ctx.beginPath(); ctx.roundRect(barX,barY,barW,16,8); ctx.fill();
+      ctx.fillStyle="#f5c518"; ctx.beginPath(); ctx.arc(barX+barW*powerVal, barY+8, 9,0,Math.PI*2); ctx.fill();
+
+      if (phase==="direction") {
+        const dy = gy+gh*0.5;
+        const dGrad = ctx.createLinearGradient(gx,0,gx+gw,0);
+        dGrad.addColorStop(GREEN_LO,"rgba(0,230,118,0.0)"); dGrad.addColorStop(GREEN_LO+0.001,"rgba(0,230,118,0.4)");
+        dGrad.addColorStop(GREEN_HI,"rgba(0,230,118,0.4)"); dGrad.addColorStop(GREEN_HI+0.001,"rgba(0,230,118,0.0)");
+        ctx.fillStyle="rgba(255,255,255,0.08)"; ctx.fillRect(gx, dy-8, gw, 16);
+        ctx.fillStyle=dGrad; ctx.fillRect(gx, dy-8, gw, 16);
+        ctx.fillStyle="#f5c518"; ctx.beginPath(); ctx.arc(gx+gw*dirVal, dy, 9,0,Math.PI*2); ctx.fill();
+      }
+
+      // ball
+      const ballX = W()/2, ballY = H()*0.86;
+      ctx.font="32px serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("🦸", ballX, ballY);
+
+      if (phase==="result") {
+        resultTimer--;
+        ctx.font="bold 28px Inter"; ctx.textAlign="center";
+        ctx.fillStyle = scored ? "#00e676" : "#ff1744";
+        ctx.fillText(scored ? "¡GOOOL! ⚽" : "¡Fuera! 😅", W()/2, H()/2);
+        if (resultTimer<=0) {
+          if (misses>=MAX_MISSES) { endGame(); return; }
+          phase="power"; powerVal=0; powerDir=1; dirVal=0; dirDir=1;
+        }
+      }
+      // HUD
+      ctx.fillStyle="rgba(0,0,0,0.55)"; ctx.beginPath(); ctx.roundRect(8,8,160,32,8); ctx.fill();
+      ctx.fillStyle="#f5c518"; ctx.font="bold 13px Inter"; ctx.textAlign="left";
+      ctx.fillText(`🎯 ${score} pts · ${goals} goles`, 16, 28);
+      const heartsX = W()-14;
+      for (let i=0;i<MAX_MISSES;i++) {
+        ctx.font="16px serif"; ctx.textAlign="right";
+        ctx.globalAlpha = i < (MAX_MISSES-misses) ? 1 : 0.2;
+        ctx.fillText("❤️", heartsX-i*22, 28);
+      }
+      ctx.globalAlpha=1;
+      animFrame = requestAnimationFrame(loop);
+    }
+    function tap() {
+      if (phase==="power") {
+        frozenPower = powerVal;
+        phase="direction";
+      } else if (phase==="direction") {
+        const powerGood = frozenPower>=GREEN_LO && frozenPower<=GREEN_HI;
+        const dirGood = dirVal>=GREEN_LO && dirVal<=GREEN_HI;
+        scored = powerGood && dirGood;
+        if (scored) { goals++; score += 15 + Math.round((1-Math.abs(0.55-frozenPower))*10); document.getElementById("game-score-display").textContent=score; }
+        else { misses++; }
+        phase="result"; resultTimer=35;
+      }
+    }
+    async function endGame() {
+      phase="done"; cancelAnimationFrame(animFrame);
+      document.getElementById("game-score-display").textContent = score;
+      await showEndOverlay(score, "freekick", reset);
+    }
+    function handleClick() { tap(); }
+    function initUI() {
+      const modal = document.getElementById("game-modal");
+      modal.querySelector(".modal-box").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.2rem">🎯 Tiro Libre</h3>
+            <div style="font-size:.75rem;color:var(--text-2)">2 taps — ¡detén las barras en verde!</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:.8rem;color:var(--text-2)">Score</div>
+            <div id="game-score-display" style="font-size:1.4rem;font-weight:700;color:var(--gold)">0</div>
+          </div>
+        </div>
+        <div style="position:relative">
+          <canvas id="game-canvas" style="border-radius:10px;cursor:pointer;width:100%;display:block"></canvas>
+          <div id="game-overlay" style="display:flex;position:absolute;inset:0;background:rgba(0,0,0,0.8);border-radius:10px;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="font-size:3rem;margin-bottom:8px">🎯</div>
+            <div style="font-weight:700;font-size:1.1rem;margin-bottom:6px">¡Tiro Libre Infinito!</div>
+            <div style="color:rgba(255,255,255,0.5);font-size:.85rem;margin-bottom:4px">2 taps — toca en verde para anotar</div>
+            <div style="color:#ff1744;font-size:.8rem;margin-bottom:14px">❤️❤️❤️ 3 fallos = fin</div>
+            <button class="btn-primary" onclick="Games.startCurrentGame()">▶ Jugar</button>
+          </div>
+        </div>
+        <div id="game-leaderboard" style="margin-top:14px"></div>
+        <button class="btn-ghost" style="width:100%;margin-top:10px" onclick="Games.closeGame()">✕ Cerrar</button>
+      `;
+      canvas = document.getElementById("game-canvas");
+      ctx = canvas.getContext("2d");
+      const w = Math.min(500, document.getElementById("game-modal").querySelector(".modal-box").clientWidth - 24);
+      canvas.width=w; canvas.height=Math.round(w*0.56);
+      canvas.style.width = "100%";
+      canvas.addEventListener("click", handleClick);
+      canvas.addEventListener("touchstart",(e)=>{e.preventDefault();handleClick();});
+      window._gameStop = ()=>{ phase="done"; cancelAnimationFrame(animFrame); };
+      renderGameLeaderboard();
+    }
+    return { initUI, start: reset };
+  })();
+
+  // ═══════════════════ GAME 4 — MEMORY ═══════════════════
+  const Memory = (()=>{
+    const ALL_TEAMS = [
+      { flag:"🇧🇷", name:"Brasil" },{ flag:"🇦🇷", name:"Argentina" },
+      { flag:"🇫🇷", name:"Francia" },{ flag:"🇩🇪", name:"Alemania" },
+      { flag:"🇪🇸", name:"España" },{ flag:"🏴", name:"Inglaterra" },
+      { flag:"🇵🇹", name:"Portugal" },{ flag:"🇳🇱", name:"Países Bajos" },
+      { flag:"🇮🇹", name:"Italia" },{ flag:"🇺🇸", name:"EE.UU." },
+      { flag:"🇲🇽", name:"México" },{ flag:"🇯🇵", name:"Japón" },
+      { flag:"🇨🇴", name:"Colombia" },{ flag:"🇺🇾", name:"Uruguay" },
+      { flag:"🇧🇪", name:"Bélgica" },{ flag:"🇸🇳", name:"Senegal" },
+      { flag:"🇲🇦", name:"Marruecos" },{ flag:"🇦🇺", name:"Australia" },
+    ];
+    let cards=[], flipped=[], matched=[], attempts=0, locked=false, phase="idle";
+    let containerEl=null, score=0, round=1, timeLeft=0, timerInterval=null, pairsPerRound=6;
+
+    function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+    function getRoundTime(){ return Math.max(20, 45-(round-1)*4); }
+    function buildCardPool(numPairs) {
+      return shuffle(ALL_TEAMS).slice(0,numPairs).map(t=>({ type:"country", name:t.name, label:t.name, flag:t.flag }));
+    }
+    function startRound() {
+      clearInterval(timerInterval);
+      matched=[]; flipped=[]; attempts=0; locked=false;
+      const numPairs = Math.min(pairsPerRound + (round-1), 12);
+      const pool = buildCardPool(numPairs);
+      const pairs = [...pool, ...pool];
+      cards = shuffle(pairs).map((t,i)=>({ ...t, id:i, revealed:false, matched:false }));
+      timeLeft = getRoundTime();
+      phase="playing";
+      render();
+      timerInterval = setInterval(()=>{
+        timeLeft--; render();
+        if (timeLeft<=0) { clearInterval(timerInterval); endGame(); }
+      },1000);
+    }
+    function reset() {
+      clearInterval(timerInterval);
+      round=1; score=0;
+      document.getElementById("game-score-display").textContent="0";
+      startRound();
+    }
+    function renderCardContent(c, revealed) {
+      if (!revealed) return `<div style="font-size:1.6rem;line-height:1">🏴</div>`;
+      return `<div style="font-size:1.8rem;line-height:1">${c.flag}</div>`;
+    }
+    function render() {
+      if (!containerEl) return;
+      const numPairs = Math.min(pairsPerRound + (round-1), 12);
+      containerEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 4px 8px">
+          <div style="font-size:.8rem;color:var(--text-2)">Ronda <strong style="color:var(--gold)">${round}</strong> · ${matched.length/2}/${numPairs} parejas</div>
+          <div style="font-size:.9rem;font-weight:700;color:${timeLeft<=8?"#ff1744":timeLeft<=15?"#f5c518":"var(--green)"}">⏱ ${timeLeft}s</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px">
+          ${cards.map((c,i)=>{
+            const show = c.revealed || c.matched;
+            return `<div onclick="Games._memoryFlip(${i})"
+              style="aspect-ratio:1;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;
+              transition:transform .15s,background .2s;
+              background:${show?"rgba(245,197,24,0.12)":"rgba(255,255,255,0.07)"};
+              border:2px solid ${c.matched?"var(--green,#00e676)":c.revealed?"var(--gold,#f5c518)":"rgba(255,255,255,0.1)"};
+              transform:${show?"scale(1.05)":"scale(1)"}">${renderCardContent(c,show)}</div>`;
+          }).join("")}
+        </div>
+        <div style="text-align:center;margin-top:6px;font-size:.75rem;color:var(--text-2)">Intentos: ${attempts} · Score: ${score}</div>
+      `;
+    }
+    function flip(idx) {
+      if (locked || phase!=="playing") return;
+      const c=cards[idx];
+      if (c.matched||c.revealed||flipped.length>=2) return;
+      c.revealed=true; flipped.push(idx); render();
+      if (flipped.length===2) {
+        attempts++;
+        locked=true;
+        const [a,b] = flipped;
+        if (cards[a].name === cards[b].name) {
+          cards[a].matched=true; cards[b].matched=true; matched.push(a,b);
+          score += 10;
+          document.getElementById("game-score-display").textContent = score;
+          flipped=[]; locked=false; render();
+          const numPairs = Math.min(pairsPerRound + (round-1), 12);
+          if (matched.length === numPairs*2) {
+            clearInterval(timerInterval);
+            score += timeLeft*2;
+            document.getElementById("game-score-display").textContent = score;
+            round++;
+            setTimeout(()=>startRound(), 800);
+          }
+        } else {
+          setTimeout(()=>{
+            cards[a].revealed=false; cards[b].revealed=false;
+            flipped=[]; locked=false; render();
+          }, 700);
+        }
+      }
+    }
+    async function endGame() {
+      phase="done";
+      document.getElementById("game-score-display").textContent = score;
+      await showEndOverlay(score, "memory", reset);
+    }
+    function initUI() {
+      const modal = document.getElementById("game-modal");
+      modal.querySelector(".modal-box").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.2rem">🃏 Memory Fútbol</h3>
+            <div style="font-size:.75rem;color:var(--text-2)">¡Encuentra las parejas antes de que acabe el tiempo!</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:.8rem;color:var(--text-2)">Score</div>
+            <div id="game-score-display" style="font-size:1.4rem;font-weight:700;color:var(--gold)">0</div>
+          </div>
+        </div>
+        <div id="memory-board" style="position:relative;min-height:240px"></div>
+        <div style="display:flex;justify-content:center;margin-top:10px">
+          <button class="btn-primary" id="memory-start-btn">▶ Jugar</button>
+        </div>
+        <div id="game-leaderboard" style="margin-top:14px"></div>
+        <button class="btn-ghost" style="width:100%;margin-top:10px" onclick="Games.closeGame()">✕ Cerrar</button>
+      `;
+      containerEl = document.getElementById("memory-board");
+      document.getElementById("memory-start-btn").addEventListener("click", (e)=>{
+        e.target.style.display="none";
+        reset();
+      });
+      window._gameStop = ()=>{ clearInterval(timerInterval); };
+      renderGameLeaderboard();
+    }
+    return { initUI, start: reset, flip };
+  })();
+
+  // ═══════════════════ GAME 5 — FOTO PONG ═══════════════════
+  const EmojiPong = (()=>{
+    let canvas, ctx, animFrame=null, running=false;
+    let ballX, ballY, ballVx, ballVy, ballR;
+    let paddleX, paddleY, paddleW, paddleH;
+    let level=1, score=0, levelUpFlash=0, shakeFrames=0;
+
+    function W(){ return canvas.width; } function H(){ return canvas.height; }
+    function reset() {
+      level=1; score=0; levelUpFlash=0; shakeFrames=0;
+      document.getElementById("game-score-display").textContent="0";
+      ballR = 18;
+      ballX = W()/2; ballY = H()*0.3;
+      ballVx = (Math.random()-0.5)*4; ballVy = 3;
+      paddleW = W()*0.28; paddleH = 14;
+      paddleX = (W()-paddleW)/2; paddleY = H()-30;
+    }
+    function drawBall() {
+      ctx.save();
+      ctx.font = `${ballR*2}px serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("🦸", ballX, ballY);
+      ctx.restore();
+    }
+    function drawPaddle() {
+      const px = paddleX + (shakeFrames>0 ? (Math.random()-0.5)*4 : 0);
+      ctx.save();
+      ctx.shadowColor="rgba(245,197,24,0.5)"; ctx.shadowBlur=10;
+      ctx.fillStyle="rgba(255,255,255,0.15)";
+      ctx.beginPath(); ctx.roundRect(px,paddleY,paddleW,paddleH,paddleH/2); ctx.fill();
+      ctx.strokeStyle="rgba(245,197,24,0.8)"; ctx.lineWidth=2; ctx.stroke();
+      ctx.restore();
+    }
+    function drawHUD() {
+      ctx.fillStyle="rgba(0,0,0,0.55)"; ctx.beginPath(); ctx.roundRect(8,8,130,32,8); ctx.fill();
+      const lvlColor = level<5?"#00e676":level<10?"#f5c518":level<20?"#ff6d00":"#ff1744";
+      ctx.fillStyle=lvlColor; ctx.font="bold 13px Inter"; ctx.textAlign="left";
+      ctx.fillText(`Nivel ${level} · ${score} pts`, 16, 28);
+      if (levelUpFlash>0) {
+        ctx.save();
+        ctx.globalAlpha = levelUpFlash/40*0.9;
+        ctx.fillStyle = lvlColor;
+        ctx.font="bold 24px Inter"; ctx.textAlign="center";
+        ctx.fillText(`⬆ NIVEL ${level} +${level} pts`, W()/2, H()*0.35);
+        ctx.restore();
+        levelUpFlash--;
+      }
+    }
+    function loop() {
+      if (!running) return;
+      ctx.fillStyle="#0a0a1a"; ctx.fillRect(0,0,W(),H());
+      ballX += ballVx; ballY += ballVy;
+      if (ballX-ballR<0 || ballX+ballR>W()) { ballVx*=-1; ballX=Math.max(ballR,Math.min(W()-ballR,ballX)); }
+      if (ballY-ballR<0) { ballVy*=-1; ballY=ballR; }
+      // paddle collision
+      if (ballY+ballR>=paddleY && ballY+ballR<=paddleY+paddleH+10 && ballX>=paddleX && ballX<=paddleX+paddleW && ballVy>0) {
+        ballVy = -Math.abs(ballVy) * 1.04;
+        ballVx += (Math.random()-0.5)*1.5;
+        level++; score += level;
+        document.getElementById("game-score-display").textContent = score;
+        levelUpFlash=40; shakeFrames=10;
+        const maxSpeed=20;
+        const spd=Math.sqrt(ballVx*ballVx+ballVy*ballVy);
+        if (spd>maxSpeed){ ballVx*=maxSpeed/spd; ballVy*=maxSpeed/spd; }
+      }
+      if (shakeFrames>0) shakeFrames--;
+      if (ballY-ballR > H()) { endGame(); return; }
+      drawBall(); drawPaddle(); drawHUD();
+      animFrame = requestAnimationFrame(loop);
+    }
+    function onMouseMove(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width/rect.width;
+      const mx = (e.clientX-rect.left)*scaleX;
+      paddleX = Math.max(0, Math.min(W()-paddleW, mx-paddleW/2));
+    }
+    function onTouchMove(e) {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width/rect.width;
+      const tx = (e.touches[0].clientX-rect.left)*scaleX;
+      paddleX = Math.max(0, Math.min(W()-paddleW, tx-paddleW/2));
+    }
+    async function endGame() {
+      running=false; cancelAnimationFrame(animFrame);
+      document.getElementById("game-score-display").textContent = score;
+      await showEndOverlay(score, "emojipong", ()=>start());
+    }
+    function start() {
+      cancelAnimationFrame(animFrame);
+      reset(); running=true;
+      document.getElementById("game-overlay").style.display="none";
+      loop();
+    }
+    function initUI() {
+      const modal = document.getElementById("game-modal");
+      modal.querySelector(".modal-box").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.2rem">🏓 Foto Pong</h3>
+            <div style="font-size:.75rem;color:var(--text-2)">Cada rebote = nuevo nivel · ¡No la dejes caer!</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:.8rem;color:var(--text-2)">Score</div>
+            <div id="game-score-display" style="font-size:1.4rem;font-weight:700;color:var(--gold)">0</div>
+          </div>
+        </div>
+        <div style="position:relative">
+          <canvas id="game-canvas" style="border-radius:12px;cursor:none;width:100%;display:block;touch-action:none"></canvas>
+          <div id="game-overlay" style="display:flex;position:absolute;inset:0;background:rgba(0,0,0,0.85);border-radius:12px;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:8px">🏓</div>
+            <div style="font-weight:700;font-size:1.1rem;margin-bottom:4px">Foto Pong</div>
+            <div style="color:rgba(255,255,255,0.5);font-size:.82rem;margin-bottom:6px">Mueve la raqueta y no dejes caer la pelota</div>
+            <div style="color:#f5c518;font-size:.82rem;margin-bottom:14px">Cada rebote = +1 nivel y más velocidad</div>
+            <button class="btn-primary" onclick="Games.startCurrentGame()">▶ Jugar</button>
+          </div>
+        </div>
+        <div id="game-leaderboard" style="margin-top:14px"></div>
+        <button class="btn-ghost" style="width:100%;margin-top:10px" onclick="Games.closeGame()">✕ Cerrar</button>
+      `;
+      canvas = document.getElementById("game-canvas");
+      ctx = canvas.getContext("2d");
+      const w = Math.min(420, document.getElementById("game-modal").querySelector(".modal-box").clientWidth - 24);
+      canvas.width=w; canvas.height=Math.round(w*1.3);
+      canvas.style.width = "100%";
+      canvas.addEventListener("mousemove", onMouseMove);
+      canvas.addEventListener("touchmove", onTouchMove, { passive:false });
+      window._gameStop = ()=>{ running=false; cancelAnimationFrame(animFrame); };
+      renderGameLeaderboard();
+    }
+    return { initUI, start };
+  })();
+
+  const GAME_REGISTRY = {
+    runner: Runner,
+    penalty: Penalty,
+    freekick: FreeKick,
+    memory: Memory,
+    emojipong: EmojiPong,
+  };
+
+  return {
+    openGame, closeGame, startCurrentGame, retryCurrentGame,
+    _memoryFlip: (i)=>Memory.flip(i),
+  };
+})();
+window.Games = Games;
+
+// ============================================================
+// GUAYABITA — versión simplificada, siempre activa
+// ============================================================
+const Guayabita = (()=>{
+  const ENTRY=20, MIN_BET=20, MAX_PLAYS=3;
+  let plays=0, firstRoll=null, startPoints=0;
+
+  function roll(){ return Math.floor(Math.random()*6)+1; }
+  function maxBet(){ return Math.max(0, Math.min(Math.floor(startPoints*0.5), Math.floor(kidData.points))); }
+  function playsLeft(){ return Math.max(0, MAX_PLAYS-plays); }
+
+  function render() {
+    const el = document.getElementById("guayabita-content");
+    if (!el) return;
+    if (startPoints===0) startPoints = kidData.points;
+    const left = playsLeft();
+
+    if (left<=0) {
+      el.innerHTML = `
+        <div class="glass" style="padding:32px;text-align:center;border-radius:16px">
+          <div style="font-size:3rem;margin-bottom:10px">🎉</div>
+          <div style="font-family:var(--font-display);font-size:1.4rem;color:var(--gold)">¡Ya jugaste tus 3 intentos!</div>
+          <div style="color:var(--text-2);margin-top:6px;font-size:.9rem">Recarga la página para jugar de nuevo 🔄</div>
+        </div>
+      `;
+      return;
+    }
+
+    if (firstRoll === null) {
+      el.innerHTML = `
+        <div class="glass" style="padding:32px;text-align:center;border-radius:16px;max-width:420px;margin:0 auto">
+          <div style="font-size:.85rem;color:var(--text-2);margin-bottom:6px">Intentos restantes hoy</div>
+          <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--gold);margin-bottom:18px">${left} / ${MAX_PLAYS}</div>
+          <div class="gy-dice" style="margin:0 auto 18px">🎲</div>
+          <div style="font-size:.85rem;color:var(--text-2);margin-bottom:16px">Paga ${ENTRY} pts de entrada y lanza el primer dado</div>
+          <button class="btn-primary" id="gy-play-btn" ${kidData.points<ENTRY?"disabled":""}>🎲 Lanzar dado</button>
+          ${kidData.points<ENTRY ? `<div style="color:var(--red);font-size:.8rem;margin-top:10px">No tienes suficientes puntos (mínimo ${ENTRY})</div>` : ""}
+        </div>
+      `;
+      const btn = document.getElementById("gy-play-btn");
+      if (btn) btn.addEventListener("click", onPlay);
+      return;
+    }
+
+    if (firstRoll===1 || firstRoll===6) {
+      el.innerHTML = `
+        <div class="glass" style="padding:32px;text-align:center;border-radius:16px;max-width:420px;margin:0 auto">
+          <div class="gy-dice" style="margin:0 auto 18px;border-color:var(--red)">${firstRoll}</div>
+          <div style="font-weight:700;color:var(--red);font-size:1.1rem">😔 Saliste con ${firstRoll} — perdiste la entrada</div>
+          <div style="color:var(--text-2);font-size:.85rem;margin-top:8px">Intentos restantes: ${playsLeft()}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const maxB = maxBet();
+    if (maxB < MIN_BET) {
+      el.innerHTML = `
+        <div class="glass" style="padding:32px;text-align:center;border-radius:16px;max-width:420px;margin:0 auto">
+          <div class="gy-dice" style="margin:0 auto 18px">${firstRoll}</div>
+          <div style="color:var(--text-2);font-size:.9rem">Sin saldo suficiente para apostar (mínimo ${MIN_BET} pts).</div>
+        </div>
+      `;
+      return;
+    }
+    const sliderMax = Math.max(MIN_BET, maxB);
+    el.innerHTML = `
+      <div class="glass" style="padding:32px;text-align:center;border-radius:16px;max-width:420px;margin:0 auto">
+        <div class="gy-dice" style="margin:0 auto 14px">${firstRoll}</div>
+        <div style="color:var(--green);font-weight:700;margin-bottom:14px">¡Saliste con ${firstRoll}! Elige tu apuesta</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <span style="font-size:.8rem;color:var(--text-2)">${MIN_BET}</span>
+          <input type="range" id="gy-bet-slider" min="${MIN_BET}" max="${sliderMax}" step="5" value="${MIN_BET}" style="flex:1;accent-color:var(--gold)" />
+          <span id="gy-bet-out" style="font-weight:700;min-width:52px;text-align:right;color:var(--gold)">${MIN_BET}</span>
+        </div>
+        <div id="gy-die2-wrap" style="display:none;margin-bottom:10px">
+          <div class="gy-dice" id="gy-die2" style="margin:0 auto;border-color:var(--gold)">?</div>
+        </div>
+        <div id="gy-msg" style="font-size:.9rem;min-height:24px;margin-bottom:10px"></div>
+        <button class="btn-secondary" id="gy-confirm-bet" style="width:100%">✅ Confirmar apuesta y tirar el 2do dado</button>
+      </div>
+    `;
+    const slider = document.getElementById("gy-bet-slider");
+    const out = document.getElementById("gy-bet-out");
+    slider.addEventListener("input", ()=>{ out.textContent = slider.value; });
+    document.getElementById("gy-confirm-bet").addEventListener("click", onConfirmBet);
+  }
+
+  function onPlay() {
+    if (playsLeft()<=0 || kidData.points<ENTRY || maxBet()<MIN_BET) {}
+    plays++;
+    addPoints(-ENTRY, "jugó Guayabita — pagó la entrada", "🎲");
+    firstRoll = roll();
+    render();
+    if (firstRoll===1 || firstRoll===6) {
+      setTimeout(()=>{ firstRoll=null; render(); }, 1800);
+    }
+  }
+
+  function onConfirmBet() {
+    const btn = document.getElementById("gy-confirm-bet");
+    if (btn) btn.disabled = true;
+    const slider = document.getElementById("gy-bet-slider");
+    const bet = Math.min(maxBet(), Math.max(MIN_BET, parseInt(slider?.value || MIN_BET, 10)));
+    const savedFirst = firstRoll;
+    const r2 = roll();
+    const won = r2 > savedFirst;
+    document.getElementById("gy-die2-wrap").style.display = "block";
+    document.getElementById("gy-die2").textContent = r2;
+
+    const multiplier = won && TODAY_EVENT.multiplier ? TODAY_EVENT.multiplier : 1;
+    const finalBet = won ? bet*multiplier : bet;
+    const multTag = (won && multiplier>1) ? ` ×${multiplier} EVENTO ACTIVO` : "";
+
+    if (won) addPoints(+finalBet, `ganó Guayabita (${savedFirst}→${r2})${multTag}`, "🎲");
+    else addPoints(-bet, `perdió Guayabita (${savedFirst}→${r2})`, "🎲");
+
+    const msgEl = document.getElementById("gy-msg");
+    msgEl.style.color = won ? "var(--green)" : "var(--red)";
+    msgEl.style.fontWeight = "600";
+    msgEl.textContent = won
+      ? `🎉 ¡Ganaste ${finalBet} pts!${multiplier>1?` (×${multiplier} evento)`:""} (${savedFirst} → ${r2})`
+      : `😔 Perdiste ${bet} pts. (${savedFirst} → ${r2})`;
+
+    setTimeout(()=>{ firstRoll=null; render(); }, 2200);
+  }
+
+  return { render };
+})();
+window.Guayabita = Guayabita;
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener("DOMContentLoaded", ()=>{
+  loadState();
+  App.init();
+  renderEvents();
+  updateHomeSection();
+  renderGameSwitchers();
+  updateHeader();
+  renderMovesFeed();
+  setupFilters();
+  setupPhaseTabs();
+
+  setTimeout(()=>{
+    document.getElementById("loading-screen").classList.add("fade-out");
+  }, 500);
+
+  showToast("⚽ ¡Bienvenido Campeón! A jugar 🎮", "success");
+});
+</script>
+</body>
+</html>
